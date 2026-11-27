@@ -1,0 +1,56 @@
+addrmap svd_device {
+    desc = "Example device for SVD export";
+    default sw = rw;
+    default hw = r;
+
+    enum mode_e {
+        OFF = 2'd0 { desc = "Timer disabled"; };
+        ONESHOT = 2'd1 { desc = "Count once"; };
+        PERIODIC = 2'd2;
+    };
+
+    reg ctrl_t {
+        desc = "Control register";
+        field { desc = "Enable"; } EN[0:0] = 0;
+        field { encode = mode_e; } MODE[2:1] = 0;
+        field { sw = r; hw = w; } BUSY[8:8] = 0;
+        field { sw = w; hw = r; } START[16:16];
+    };
+
+    reg status_t {
+        field { sw = r; hw = w; onread = rclr; } OVF[0:0] = 0;
+        field { sw = rw; hw = w; onwrite = woclr; } IRQ[1:1] = 0;
+        field { sw = rw1; } LOCK[2:2] = 0;
+        field { sw = w1; } KEY[15:8] = 0;
+    };
+
+    regfile channel_t {
+        desc = "Timer channel";
+        ctrl_t   CTRL   @ 0x0;
+        status_t STATUS @ 0x4;
+        reg {
+            field {} VAL[31:0] = 0xDEADBEEF;
+        } COUNT[4] @ 0x10 += 4;
+    };
+
+    addrmap timer_t {
+        desc = "General purpose timer";
+        channel_t CH[2] @ 0x0 += 0x100;
+        reg {
+            field {} ID[31:0] = 0x12345678;
+        } ID @ 0x800;
+    };
+
+    regfile gpio_t {
+        reg {
+            field {} PIN[7:0] = 0;
+        } DATA @ 0x0;
+        reg {
+            field {} DIR[7:0] = 0;
+        } DIR[2][2] @ 0x10 += 4;
+    };
+
+    timer_t TIMER0 @ 0x4000_0000;
+    timer_t TIMER1 @ 0x4000_1000;
+    gpio_t  GPIO   @ 0x5000_0000;
+};

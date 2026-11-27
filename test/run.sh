@@ -13,6 +13,7 @@ python -m pip install -r requirements.txt
 # Install CLI first, then bundle toolchain pkg
 python -m pip install ../peakrdl-cli/
 python -m pip install ../peakrdl/
+python -m pip install ../peakrdl-svd/
 
 # Run unit tests while collecting coverage
 pytest --cov=peakrdl
@@ -21,7 +22,7 @@ pytest --cov=peakrdl
 coverage html -i -d htmlcov
 
 # Run lint
-pylint --rcfile pylint.rc ../peakrdl-cli/src/peakrdl
+pylint --rcfile pylint.rc ../peakrdl-cli/src/peakrdl ../peakrdl-svd/src/peakrdl_svd
 
 # Run static type checking
-mypy ../peakrdl-cli/src/peakrdl
+mypy ../peakrdl-cli/src/peakrdl ../peakrdl-svd/src/peakrdl_svd

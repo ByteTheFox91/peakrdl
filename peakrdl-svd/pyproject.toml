@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools", "setuptools-scm"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "peakrdl-svd"
+dynamic = ["version"]
+requires-python = ">=3.7"
+dependencies = [
+    "systemrdl-compiler ~= 1.27",
+    "peakrdl-cli",
+]
+
+authors = [
+    {name="Alex Mykyta"},
+]
+description = "Export a SystemRDL register model to a CMSIS-SVD device description."
+readme = "README.md"
+license = {text = "LGPLv3"}
+keywords = [
+    "SystemRDL", "PeakRDL", "CSR", "SVD", "CMSIS", "compiler", "tool", "registers", "generator",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: GNU Lesser General Public License v3 (LGPLv3)",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Electronic Design Automation (EDA)",
+]
+
+[tool.setuptools.dynamic]
+version = {attr = "peakrdl_svd.__about__.__version__"}
+
+[project.entry-points."peakrdl.exporters"]
+svd = "peakrdl_svd.__peakrdl__:Exporter"

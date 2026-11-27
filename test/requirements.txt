@@ -3,3 +3,4 @@ pylint
 mypy
 pytest-cov
 coveralls>=3.0.0
+xmlschema
